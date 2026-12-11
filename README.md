@@ -34,6 +34,26 @@ Quartermaster combines the Equipment Scanner and CSV Label Generator into a sing
 
 The project was chosen to address a practical AV integration workflow: identifying installed equipment, tracking missing records and producing consistent physical labels without maintaining separate tools.
 
+### Annotated Vision Scan
+
+![Annotated Vision Scan](./images/annotated%20vision%20scan.jpg)
+
+### Completed Scans
+
+![Completed Scans](./images/completed%20scans.png)
+
+### Equipment Inventory
+
+![Equipment Inventory](./images/equipment%20inventory.png)
+
+### Equipment Database
+
+![Equipment Database](./images/equipment%20database.png)
+
+### Equipment Database Page
+
+![Equipment Database Page](./images/equipment%20database%20page.png)
+
 ## Features
 
 - **Automatic label recognition:** extract room, device ID, manufacturer, model, serial number and named MAC addresses from equipment photographs.
@@ -46,18 +66,18 @@ The project was chosen to address a practical AV integration workflow: identifyi
 
 ## Technologies used
 
-| Technology | Role |
-|---|---|
-| Qwen3-VL 8B Instruct | Multimodal label extraction and AI-assisted equipment research |
-| Ollama | Local model hosting and inference API |
-| ZXing | Independent barcode and QR/Data Matrix decoding |
-| Levenshtein distance | Character-level similarity for correction suggestions |
-| Python, Flask, Gunicorn | Backend and web application stack |
-| Pillow, OpenCV | Image handling and recognition preprocessing in the scanner lineage |
-| SQLite | Persistent inventory and application records |
-| HTML, CSS, JavaScript | Browser interface and mobile camera workflow |
-| SearXNG | Search infrastructure for equipment research |
-| Docker, Docker Compose, Caddy | Container deployment and HTTPS |
+| Technology                    | Role                                                                |
+| ----------------------------- | ------------------------------------------------------------------- |
+| Qwen3-VL 8B Instruct          | Multimodal label extraction and AI-assisted equipment research      |
+| Ollama                        | Local model hosting and inference API                               |
+| ZXing                         | Independent barcode and QR/Data Matrix decoding                     |
+| Levenshtein distance          | Character-level similarity for correction suggestions               |
+| Python, Flask, Gunicorn       | Backend and web application stack                                   |
+| Pillow, OpenCV                | Image handling and recognition preprocessing in the scanner lineage |
+| SQLite                        | Persistent inventory and application records                        |
+| HTML, CSS, JavaScript         | Browser interface and mobile camera workflow                        |
+| SearXNG                       | Search infrastructure for equipment research                        |
+| Docker, Docker Compose, Caddy | Container deployment and HTTPS                                      |
 
 Earlier scanner releases also used Tesseract and offered experimental PaddleOCR support. These are historical technologies; their inclusion in the current build has not been verified against its dependency manifest.
 
@@ -100,22 +120,22 @@ Manufacturer and model identify reusable catalog entries. Research can populate 
 
 Documented settings for v0.6.3.4:
 
-| Setting | Scanning | Equipment research |
-|---|---:|---:|
-| Model | qwen3-vl:8b-instruct | qwen3-vl:8b-instruct |
-| Context window | 8192 | 16384 |
-| Standard output limit | 2048 | 2048 |
-| Selective rescan output | 512 | — |
-| Request timeout | 900 seconds | 900 seconds |
+| Setting                 |             Scanning |   Equipment research |
+| ----------------------- | -------------------: | -------------------: |
+| Model                   | qwen3-vl:8b-instruct | qwen3-vl:8b-instruct |
+| Context window          |                 8192 |                16384 |
+| Standard output limit   |                 2048 |                 2048 |
+| Selective rescan output |                  512 |                    — |
+| Request timeout         |          900 seconds |          900 seconds |
 
 The configured context window is not the model's maximum supported context. Larger windows consume additional memory. Check the release's `.env.example` for exact variable names. For bundled Ollama the documented URL is `http://ollama:11434`.
 
-| Service | Documented port |
-|---|---|
-| Quartermaster HTTP | 9000 |
-| Caddy HTTPS | 9444 |
-| Ollama | 11434 (internal) |
-| Portainer, if installed separately | 9443 |
+| Service                            | Documented port  |
+| ---------------------------------- | ---------------- |
+| Quartermaster HTTP                 | 9000             |
+| Caddy HTTPS                        | 9444             |
+| Ollama                             | 11434 (internal) |
+| Portainer, if installed separately | 9443             |
 
 ## Data persistence and upgrades
 
@@ -168,58 +188,58 @@ Future improvements include measured recognition accuracy, better automatic capt
 
 The following is a recovered milestone history, not a complete patch-level changelog. The original current Equipment Manager README was unavailable when this consolidated document was prepared.
 
-| Release | Changes |
-|---|---|
-| v0.1 | Integrated Equipment Scanner and Label Generator; project selector, room-aware dashboard and inventory, combined review queue, mobile live scan and unified label workflow. QR-code generation for labels excluded from scope. |
-| v0.2 | Recognition and interface improvements. |
-| v0.2.1 | Docker startup fix. |
-| v0.3 | Image-related improvements. |
-| v0.3.1–v0.3.3 | Printing improvements. |
-| v0.4 | Label and sorting improvements. |
-| v0.6 | Shared equipment database and AI-assisted product research, including images, definitions and research retry controls (demonstrated in application screenshots). |
-| v0.6.3.4 | Removed AI notes from recognition output; streaming/repetition recovery and selective rescans to address truncated or repetitive responses. |
+| Release       | Changes                                                                                                                                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| v0.1          | Integrated Equipment Scanner and Label Generator; project selector, room-aware dashboard and inventory, combined review queue, mobile live scan and unified label workflow. QR-code generation for labels excluded from scope. |
+| v0.2          | Recognition and interface improvements.                                                                                                                                                                                        |
+| v0.2.1        | Docker startup fix.                                                                                                                                                                                                            |
+| v0.3          | Image-related improvements.                                                                                                                                                                                                    |
+| v0.3.1–v0.3.3 | Printing improvements.                                                                                                                                                                                                         |
+| v0.4          | Label and sorting improvements.                                                                                                                                                                                                |
+| v0.6          | Shared equipment database and AI-assisted product research, including images, definitions and research retry controls (demonstrated in application screenshots).                                                               |
+| v0.6.3.4      | Removed AI notes from recognition output; streaming/repetition recovery and selective rescans to address truncated or repetitive responses.                                                                                    |
 
 Intermediate releases and exact patch details not recovered are intentionally omitted.
 
 ### Equipment Scanner
 
-| Release | Changes |
-|---|---|
-| v1.0 | Initial local vision extraction, manual review, SQLite inventory and CSV export; Qwen2.5-VL 7B. |
-| v1.1 | NVIDIA GPU reservation, Qwen3-VL, disabled thinking, detailed Ollama errors and 900-second read timeout. |
-| v1.2 | Configurable context/output/timeouts, 8192-token default context, two workers, access and duration logs, JSON error handling and optional Ollama debugging. |
-| v1.3 | OpenCV white-label detection, candidate crops, contact sheet and full-photo mode. |
-| v1.4 | Tesseract and ZXing hybrid recognition, OCR rotations, selectable crops, named MACs and recognition evidence. |
-| v1.5 | Confidence-filtered OCR, contrast and perspective preprocessing, barcode strips, manual crop, optional experimental PaddleOCR and conditional AI interpretation. |
-| v1.6 | Light/dark region detection, multiple manual crops, independent OCR/barcode controls and native-resolution local OCR. |
-| v1.7 | ROI-guided vision verification, approximate bounding boxes, padded crop checks, explicit correction acceptance. |
-| v1.7.1 | Included missing verification module in Docker image. |
-| v1.8 | Shared spatial barcode cache, exact matches before fuzzy matches, serial prefix alternatives, edit distance and proximity ranking. |
-| v1.9 | Vision-first workflow, simplified settings, inline suggestions, editable inventory and bulk deletion. |
-| v2.0 | Persistent batch queue, pause/cancel, prioritized rescans, Fix workflow and single-worker coordination. |
-| v2.1 | Shared settings, editable regex templates, normalized MAC comparisons, serial prefix handling and batch save endpoint fix. |
-| v2.2 | Individual review discard, bulk inventory editing/deletion, expandable image viewer with zoom and pan. |
-| v2.2.1 | JavaScript initialization-order fix. |
-| v2.3 | Stable polling, preserved image scroll position and deduplicated acceptance buttons. |
-| v2.4 | Navigation cleanup, settings help and inventory controls moved out of manual scanning. |
-| v2.4.1 | Stable inventory toolbar, Batch landing page and legacy Fix redirects. |
-| v2.4.2 | Separate bulk-delete toolbar and dedicated selection column. |
-| v2.5 | Live mobile scanning, HTTPS via Caddy, continuous/grouped capture, upload retry and camera controls. Automatic capture used brightness, edge and stability heuristics. |
-| v2.6 | Mobile live-scan redesign and per-row retry for AI failures requested; continuous capture default, overlay camera controls, vertical zoom and capture counter. Exact shipped details not independently recovered. |
+| Release | Changes                                                                                                                                                                                                           |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.0    | Initial local vision extraction, manual review, SQLite inventory and CSV export; Qwen2.5-VL 7B.                                                                                                                   |
+| v1.1    | NVIDIA GPU reservation, Qwen3-VL, disabled thinking, detailed Ollama errors and 900-second read timeout.                                                                                                          |
+| v1.2    | Configurable context/output/timeouts, 8192-token default context, two workers, access and duration logs, JSON error handling and optional Ollama debugging.                                                       |
+| v1.3    | OpenCV white-label detection, candidate crops, contact sheet and full-photo mode.                                                                                                                                 |
+| v1.4    | Tesseract and ZXing hybrid recognition, OCR rotations, selectable crops, named MACs and recognition evidence.                                                                                                     |
+| v1.5    | Confidence-filtered OCR, contrast and perspective preprocessing, barcode strips, manual crop, optional experimental PaddleOCR and conditional AI interpretation.                                                  |
+| v1.6    | Light/dark region detection, multiple manual crops, independent OCR/barcode controls and native-resolution local OCR.                                                                                             |
+| v1.7    | ROI-guided vision verification, approximate bounding boxes, padded crop checks, explicit correction acceptance.                                                                                                   |
+| v1.7.1  | Included missing verification module in Docker image.                                                                                                                                                             |
+| v1.8    | Shared spatial barcode cache, exact matches before fuzzy matches, serial prefix alternatives, edit distance and proximity ranking.                                                                                |
+| v1.9    | Vision-first workflow, simplified settings, inline suggestions, editable inventory and bulk deletion.                                                                                                             |
+| v2.0    | Persistent batch queue, pause/cancel, prioritized rescans, Fix workflow and single-worker coordination.                                                                                                           |
+| v2.1    | Shared settings, editable regex templates, normalized MAC comparisons, serial prefix handling and batch save endpoint fix.                                                                                        |
+| v2.2    | Individual review discard, bulk inventory editing/deletion, expandable image viewer with zoom and pan.                                                                                                            |
+| v2.2.1  | JavaScript initialization-order fix.                                                                                                                                                                              |
+| v2.3    | Stable polling, preserved image scroll position and deduplicated acceptance buttons.                                                                                                                              |
+| v2.4    | Navigation cleanup, settings help and inventory controls moved out of manual scanning.                                                                                                                            |
+| v2.4.1  | Stable inventory toolbar, Batch landing page and legacy Fix redirects.                                                                                                                                            |
+| v2.4.2  | Separate bulk-delete toolbar and dedicated selection column.                                                                                                                                                      |
+| v2.5    | Live mobile scanning, HTTPS via Caddy, continuous/grouped capture, upload retry and camera controls. Automatic capture used brightness, edge and stability heuristics.                                            |
+| v2.6    | Mobile live-scan redesign and per-row retry for AI failures requested; continuous capture default, overlay camera controls, vertical zoom and capture counter. Exact shipped details not independently recovered. |
 
 ### CSV Label Generator
 
 The original release notes use v2.0–v2.5 for the successive web application updates.
 
-| Release | Changes |
-|---|---|
-| v1 | CSV-to-ODT generator for 1-inch square labels, six text lines, zero margins and 10 pt Liberation Serif; top/bottom grouping. |
-| v2.0 | Browser editor, live previews, CSV import, sequential generation using `{n}` and padded `{n:02}`, Docker hosting and persistent JSON projects. |
-| v2.1 | Duplicate projects, including current editor contents, without modifying the original saved project. |
-| v2.2 | Bulk label selection/deletion and undo with Ctrl+Z/Cmd+Z; up to 50 in-memory changes. |
-| v2.3 | Original Top & Bottom and Centered templates; project-level layout persistence and CLI template option. |
-| v2.4 | Bulk project deletion, host port 9000, container port 8080 and parent-directory project mount `../projects:/projects`. |
-| v2.5 | Browser printing for all or selected labels, using active template and current edits; ODT export retained. |
+| Release | Changes                                                                                                                                        |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| v1      | CSV-to-ODT generator for 1-inch square labels, six text lines, zero margins and 10 pt Liberation Serif; top/bottom grouping.                   |
+| v2.0    | Browser editor, live previews, CSV import, sequential generation using `{n}` and padded `{n:02}`, Docker hosting and persistent JSON projects. |
+| v2.1    | Duplicate projects, including current editor contents, without modifying the original saved project.                                           |
+| v2.2    | Bulk label selection/deletion and undo with Ctrl+Z/Cmd+Z; up to 50 in-memory changes.                                                          |
+| v2.3    | Original Top & Bottom and Centered templates; project-level layout persistence and CLI template option.                                        |
+| v2.4    | Bulk project deletion, host port 9000, container port 8080 and parent-directory project mount `../projects:/projects`.                         |
+| v2.5    | Browser printing for all or selected labels, using active template and current edits; ODT export retained.                                     |
 
 ## Documentation provenance
 
