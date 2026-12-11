@@ -1,0 +1,10 @@
+{
+    auto_https disable_redirects
+    default_sni 10.1.10.21
+    debug
+}
+
+https://10.1.10.21:443 {
+    tls internal
+    reverse_proxy scanner:8080
+}

@@ -1,0 +1,23 @@
+use_default_settings:
+  engines:
+    keep_only: [bing, brave, bing images, brave.images, startpage, yahoo, mojeek, qwant, google, duckduckgo]
+server:
+  secret_key: "change-this-internal-search-secret"
+  limiter: false
+  public_instance: false
+search:
+  default_lang: en-US
+  formats: [html, json]
+engines:
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: true
+  - name: bing images
+    disabled: false
+  - name: brave.images
+    disabled: true
+  - name: google
+    disabled: true
+  - name: duckduckgo
+    disabled: true

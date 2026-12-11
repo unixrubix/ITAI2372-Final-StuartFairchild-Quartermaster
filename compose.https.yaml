@@ -1,0 +1,16 @@
+services:
+  caddy:
+    image: caddy:2
+    environment:
+      LIVE_HOST: ${LIVE_HOST:-localhost}
+    ports:
+      - "9444:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - scanner
+volumes:
+  caddy_data:
+  caddy_config:
